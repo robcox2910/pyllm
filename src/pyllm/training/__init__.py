@@ -1,4 +1,4 @@
-"""From-scratch optimizers, batching, and the training loop."""
+"""From-scratch optimisers, batching, and the training loop."""
 
 from pyllm.training.data import get_batch
 from pyllm.training.loop import train

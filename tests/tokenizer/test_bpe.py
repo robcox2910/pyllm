@@ -40,7 +40,7 @@ def test_bpe_learns_most_frequent_pair_first():
 
 
 def test_from_merges_refuses_two_merges_that_make_the_same_token():
-    """(ab, c) and (a, bc) both make "abc"; a tokenizer must never hold one token twice."""
+    """(ab, c) and (a, bc) both make "abc"; a tokeniser must never hold one token twice."""
     merges = [("a", "b"), ("b", "c"), ("ab", "c"), ("a", "bc")]
     with pytest.raises(ValueError, match="'abc'"):
         BPETokenizer.from_merges(["a", "b", "c"], merges)

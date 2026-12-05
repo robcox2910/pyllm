@@ -34,7 +34,7 @@ from pyllm.tokenizer import BPETokenizer, CharTokenizer
 
 # --- Strategies: recipes for random inputs -----------------------------------
 
-# ~~ Text for the tokenizers ~~
+# ~~ Text for the tokenisers ~~
 
 MAX_TRAINING_LETTERS = 40
 MAX_MERGES = 10
@@ -56,11 +56,11 @@ def text_and_message(
 ) -> tuple[str, str]:
     """Make a training text (from `texts`, or any letters), plus a message using only its letters."""
     text = draw(training_texts() if texts is None else texts)
-    # Known limit (deferred): a tokenizer only knows the letters it was built
+    # Known limit (deferred): a tokeniser only knows the letters it was built
     # from. CharTokenizer's docstring says encoding an unseen character raises
     # a KeyError, and BPETokenizer.encode starts from the same single letters
     # (it looks each one up in `stoi`), so messages here use only letters the
-    # tokenizer has seen.
+    # tokeniser has seen.
     letters = draw(st.lists(st.sampled_from(sorted(set(text)))))
     message = "".join(letters)
     return text, message
@@ -264,7 +264,7 @@ def any_float64() -> st.SearchStrategy[float]:
 
 @st.composite
 def tokenizers_and_recipes(draw: st.DrawFn) -> tuple[CharTokenizer | BPETokenizer, ModelConfig]:
-    """Make a character or BPE tokenizer, and a small model recipe card that fits its vocabulary."""
+    """Make a character or BPE tokeniser, and a small model recipe card that fits its vocabulary."""
     tokenizer: CharTokenizer | BPETokenizer
     if draw(st.booleans()):
         tokenizer = BPETokenizer()
@@ -440,7 +440,7 @@ def model_scribbles() -> st.SearchStrategy[str]:
     )
 
 
-# --- Tokenizers: text -> numbers -> the same text -----------------------------
+# --- Tokenisers: text -> numbers -> the same text -----------------------------
 
 
 @given(text_and_message())
@@ -478,7 +478,7 @@ def test_token_numbers_fit_the_vocabulary(text_and_msg: tuple[str, str], merges:
 def test_checkpoint_round_trip(
     tokenizer_and_recipe: tuple[CharTokenizer | BPETokenizer, ModelConfig], weights: list[float]
 ) -> None:
-    """Saving a model and loading it back gives the same recipe, tokenizer and every weight, bit for bit."""
+    """Saving a model and loading it back gives the same recipe, tokeniser and every weight, bit for bit."""
     tokenizer, recipe = tokenizer_and_recipe
     model = filled_model(recipe, weights)
     with tempfile.TemporaryDirectory() as folder:

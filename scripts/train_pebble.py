@@ -22,7 +22,7 @@ def _say(message: str) -> None:
 
 
 def build_and_train(rng: np.random.Generator) -> tuple[GPT, CharTokenizer]:
-    """Train a small Pebble GPT and return (model, tokenizer)."""
+    """Train a small Pebble GPT and return (model, tokeniser)."""
     text = load_corpus("pebble")
     tokenizer = CharTokenizer(text)
     data = np.array(tokenizer.encode(text))

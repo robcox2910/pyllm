@@ -15,8 +15,8 @@ def test_sgd_step_moves_downhill():
 
 
 def test_sgd_minimizes_a_simple_quadratic():
-    # minimize (x - 3)^2 by gradient descent; should approach x = 3
-    """Sgd minimizes a simple quadratic."""
+    # minimise (x - 3)^2 by gradient descent; should approach x = 3
+    """Sgd minimises a simple quadratic."""
     x = Tensor([0.0])
     opt = SGD([x], lr=0.1)
     for _ in range(200):
@@ -39,7 +39,7 @@ from pyllm.training.optim import Adam  # noqa: E402
 
 
 def test_adam_minimizes_a_simple_quadratic():
-    """Adam minimizes a simple quadratic."""
+    """Adam minimises a simple quadratic."""
     x = Tensor([0.0])
     opt = Adam([x], lr=0.1)
     for _ in range(500):

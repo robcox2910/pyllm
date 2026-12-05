@@ -1,4 +1,4 @@
-"""The shared shape of every tokenizer."""
+"""The shared shape of every tokeniser."""
 
 from collections.abc import Iterable
 from typing import Protocol

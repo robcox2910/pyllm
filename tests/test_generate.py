@@ -169,7 +169,7 @@ class OnlyAs:
 
 
 def _tiny_gpt(text: str = "abc") -> tuple[GPT, CharTokenizer]:
-    """Build a tiny GPT and the tokenizer for `text`."""
+    """Build a tiny GPT and the tokeniser for `text`."""
     tokenizer = CharTokenizer(text)
     model = GPT(
         tokenizer.vocab_size,

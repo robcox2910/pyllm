@@ -19,13 +19,13 @@ def save(path: str | PathLike[str], model: LanguageModel, tokenizer: Tokenizer) 
 
     A checkpoint is like a photograph of the model's brain. We store three
     things: every learned number (the weights), the recipe card that says how
-    the model is shaped (`config`), and the tokenizer's alphabet so text maps to
+    the model is shaped (`config`), and the tokeniser's alphabet so text maps to
     the same numbers next time. Later `load` uses the recipe to build an empty
     model and pours the saved numbers back in.
 
-    The tokenizer must be a `CharTokenizer` or a `BPETokenizer`: we note which
+    The tokeniser must be a `CharTokenizer` or a `BPETokenizer`: we note which
     kind it is (plus BPE's learned merges) so `load` rebuilds the right one.
-    Any other tokenizer raises `TypeError` rather than quietly coming back as
+    Any other tokeniser raises `TypeError` rather than quietly coming back as
     the wrong kind.
     """
     arrays: dict[str, Any] = {f"param_{i}": p.data for i, p in enumerate(model.parameters())}
@@ -36,7 +36,7 @@ def save(path: str | PathLike[str], model: LanguageModel, tokenizer: Tokenizer) 
 
 
 def _tokenizer_card(tokenizer: Tokenizer) -> dict[str, Any]:
-    """Describe a tokenizer well enough for `load` to rebuild exactly the same one."""
+    """Describe a tokeniser well enough for `load` to rebuild exactly the same one."""
     if isinstance(tokenizer, BPETokenizer):
         return {
             "kind": "bpe",
@@ -59,8 +59,8 @@ def load(
 
     The reverse of `save`. We read the recipe card, build a fresh empty model of
     the right shape, then copy each saved weight into place in the same order
-    `parameters()` lists them. A BPE tokenizer is rebuilt from its saved letters
-    and merges. A character tokenizer is rebuilt from the saved alphabet --
+    `parameters()` lists them. A BPE tokeniser is rebuilt from its saved letters
+    and merges. A character tokeniser is rebuilt from the saved alphabet --
     because our alphabet is always sorted, handing the sorted letters back to
     `CharTokenizer` reproduces the exact same letter<->number mapping. Older
     checkpoints that don't say which kind they hold are character ones.
@@ -84,7 +84,7 @@ def load(
 
 
 def _rebuild_tokenizer(card: object, vocab: list[str]) -> Tokenizer:
-    """Rebuild the tokenizer a checkpoint's card describes, refusing a damaged card."""
+    """Rebuild the tokeniser a checkpoint's card describes, refusing a damaged card."""
     if not isinstance(card, dict):
         msg = f"tokenizer card in checkpoint must be a dict, not {type(card).__name__}"
         raise ValueError(msg)  # noqa: TRY004 -- a bad file is a bad value, not a bad argument type

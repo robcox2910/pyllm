@@ -1,4 +1,4 @@
-"""Optimizers: the rules for stepping downhill (SGD and Adam)."""
+"""Optimisers: the rules for stepping downhill (SGD and Adam)."""
 
 from collections.abc import Iterable
 

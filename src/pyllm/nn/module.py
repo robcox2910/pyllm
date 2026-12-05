@@ -12,7 +12,7 @@ class Module:
     A Module holds some learnable numbers (its *parameters*) and knows how to
     turn an input into an output (`forward`). Bricks can hold other bricks, so a
     whole network is just one big brick made of smaller ones. `parameters()`
-    walks the whole tower and hands back every learnable number so the optimizer
+    walks the whole tower and hands back every learnable number so the optimiser
     can nudge them all.
     """
 

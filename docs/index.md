@@ -22,7 +22,7 @@ every line and train on your own computer.
 
 The only dependency is numpy (a library for fast maths on big grids of
 numbers). The autograd engine, neural-net layers, attention, the Transformer,
-the tokenizer, the optimiser, the training loop and sampling are all written
+the tokeniser, the optimiser, the training loop and sampling are all written
 here, test first.
 
 ## Where to Start
