@@ -53,7 +53,7 @@ cat
 [15, 2, 13] ['the ', 'c', 'at']
 ```
 
-The character tokenizer needs three bricks for `cat`. The BPE tokenizer was
+The character tokeniser needs three bricks for `cat`. The BPE tokeniser was
 trained on a tiny sentence where `the ` and `at` come up a lot, so it learned
 them as single bricks, and `the cat` takes only three bricks instead of seven.
 

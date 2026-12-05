@@ -164,19 +164,19 @@ PyLLM has nine more properties:
 | Encoding a message and decoding it gives back exactly the same message | `test_char_tokenizer_round_trip` |
 | BPE may glue letters into chunks, but decoding still gives back exactly the message | `test_bpe_round_trip` |
 | Every number BPE hands out is between 0 and `vocab_size - 1`, and no token is learned twice | `test_token_numbers_fit_the_vocabulary` |
-| Saving a model and loading it gives the same recipe, tokenizer (letters or BPE chunks) and weights, bit for bit | `test_checkpoint_round_trip` |
+| Saving a model and loading it gives the same recipe, tokeniser (letters or BPE chunks) and weights, bit for bit | `test_checkpoint_round_trip` |
 | Cut Pebble off anywhere: if the referee calls it finished, Pebble's own parser agrees | `test_whatever_the_referee_passes_pebble_passes` |
 | Tidy Pebble is finished, and the referee never whistles part-way through typing it | `test_every_prefix_of_a_finished_program_is_viable` |
 | Whatever a model types, the referee answers, and never whistles at finished text | `test_the_referee_always_answers` |
 
-The tokenizer tests only write messages with letters the tokenizer has
+The tokeniser tests only write messages with letters the tokeniser has
 seen. That's a known limit, not a forgotten case: a `CharTokenizer` that
 meets a brand-new letter raises a `KeyError`, as its docstring says, and
 `BPETokenizer` starts from the same single letters.
 
 ## Try It Yourself
 
-Let's break the tokenizer on purpose and watch the examiner find it.
+Let's break the tokeniser on purpose and watch the examiner find it.
 
 Open `src/pyllm/tokenizer/char.py` and change one line in `encode`, as if
 you'd decided to tidy up stray spaces:
@@ -214,7 +214,7 @@ E       )
 
 Look at how small that is. Hypothesis could try long strings full of
 emoji, accents and Chinese, but it shrank the failure all the way down to a
-tokenizer that knows **one letter, a space**, and a message that is
+tokeniser that knows **one letter, a space**, and a message that is
 **one space**. Encode it, decode it, and the space has vanished.
 
 It's `test_char_tokenizer_round_trip` that catches it. The other nine

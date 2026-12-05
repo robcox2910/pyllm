@@ -35,7 +35,7 @@ def test_save_load_roundtrips_config_and_weights(tmp_path: Path):
 
 
 def test_reloaded_tokenizer_matches(tmp_path: Path):
-    """Reloaded tokenizer matches."""
+    """Reloaded tokeniser matches."""
     text = "bulbasaur"
     tok = CharTokenizer(text)
     model = GPT(
@@ -92,7 +92,7 @@ def _tiny_gpt(vocab_size: int) -> GPT:
 
 
 def test_bpe_tokenizer_round_trips(tmp_path: Path):
-    """A BPE checkpoint loads back as the same BPE tokenizer, not a CharTokenizer."""
+    """A BPE checkpoint loads back as the same BPE tokeniser, not a CharTokenizer."""
     text = "abababcabcabc"
     tok = BPETokenizer()
     tok.train(text, num_merges=3)
@@ -106,7 +106,7 @@ def test_bpe_tokenizer_round_trips(tmp_path: Path):
 
 
 class _MysteryTokenizer:
-    """A tokenizer the checkpoint format does not know how to store."""
+    """A tokeniser the checkpoint format does not know how to store."""
 
     def __init__(self) -> None:
         """Know just two letters."""
@@ -127,14 +127,14 @@ class _MysteryTokenizer:
 
 
 def test_save_refuses_an_unknown_tokenizer(tmp_path: Path):
-    """Saving with a tokenizer we can't rebuild fails loudly instead of loading wrong later."""
+    """Saving with a tokeniser we can't rebuild fails loudly instead of loading wrong later."""
     tok = _MysteryTokenizer()
     with pytest.raises(TypeError, match="_MysteryTokenizer"):
         save(tmp_path / "m.npz", _tiny_gpt(tok.vocab_size), tok)
 
 
 def test_old_checkpoint_without_tokenizer_kind_loads_as_char(tmp_path: Path):
-    """A checkpoint written before the tokenizer kind was stored still loads as characters."""
+    """A checkpoint written before the tokeniser kind was stored still loads as characters."""
     tok = CharTokenizer("pikachu")
     model = _tiny_gpt(tok.vocab_size)
     path = tmp_path / "old.npz"
@@ -148,7 +148,7 @@ def test_old_checkpoint_without_tokenizer_kind_loads_as_char(tmp_path: Path):
 
 
 def test_load_refuses_an_unknown_tokenizer_kind(tmp_path: Path):
-    """A checkpoint naming a tokenizer kind we don't know fails loudly."""
+    """A checkpoint naming a tokeniser kind we don't know fails loudly."""
     tok = CharTokenizer("pikachu")
     path = tmp_path / "m.npz"
     save(path, _tiny_gpt(tok.vocab_size), tok)
@@ -199,7 +199,7 @@ def test_old_gpt_checkpoint_without_dropout_loads_with_dropout_off(tmp_path: Pat
 
 
 def _saved_bpe(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
-    """Save a small BPE checkpoint and return its path plus its tokenizer card."""
+    """Save a small BPE checkpoint and return its path plus its tokeniser card."""
     tok = BPETokenizer()
     tok.train("abababcabcabc", num_merges=3)
     path = tmp_path / "bpe.npz"
@@ -209,7 +209,7 @@ def _saved_bpe(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
 
 
 def _rewrite_tokenizer_card(path: Path, card: object) -> None:
-    """Replace the tokenizer card stored in a checkpoint, as a damaged file might."""
+    """Replace the tokeniser card stored in a checkpoint, as a damaged file might."""
     arrays = dict(np.load(path, allow_pickle=False))
     arrays["tokenizer"] = np.array(json.dumps(card))
     np.savez(path, **arrays)
@@ -227,12 +227,12 @@ DAMAGES: dict[str, Callable[[dict[str, Any]], object]] = {
     "char-for-bpe-vocab": lambda _card: {"kind": "char"},
     "same-token-twice": lambda card: {**card, "merges": [*card["merges"], card["merges"][0]]},
 }
-"""Ways a BPE checkpoint's tokenizer card can be damaged, each by name."""
+"""Ways a BPE checkpoint's tokeniser card can be damaged, each by name."""
 
 
 @pytest.mark.parametrize("damage", list(DAMAGES))
 def test_load_refuses_a_damaged_tokenizer_card(tmp_path: Path, damage: str):
-    """A damaged tokenizer card fails with a clear ValueError, not a KeyError or TypeError."""
+    """A damaged tokeniser card fails with a clear ValueError, not a KeyError or TypeError."""
     path, card = _saved_bpe(tmp_path)
     _rewrite_tokenizer_card(path, DAMAGES[damage](card))
     with pytest.raises(ValueError, match="tokenizer"):

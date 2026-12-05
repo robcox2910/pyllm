@@ -28,7 +28,7 @@ def _unbroadcast(grad: Array, shape: tuple[int, ...]) -> Array:
 
 
 class Tensor:
-    """A number (or grid of numbers) that drops breadcrumbs as it travels through math.
+    """A number (or grid of numbers) that drops breadcrumbs as it travels through maths.
 
     Think of it like a hiker who leaves a trail of pebbles on the way to the top
     of a hill.  When we reach the summit (the final answer, like a loss), we walk

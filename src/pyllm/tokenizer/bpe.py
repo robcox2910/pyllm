@@ -9,7 +9,7 @@ _MIN_PAIR_COUNT = 2
 
 
 class BPETokenizer:
-    """A smarter tokenizer that learns common chunks, like "th" or "ing".
+    """A smarter tokeniser that learns common chunks, like "th" or "ing".
 
     Reading letter-by-letter is slow. People read in chunks. BPE (Byte Pair
     Encoding) learns chunks automatically: look at the text, find the two
@@ -30,9 +30,9 @@ class BPETokenizer:
     def from_merges(
         cls, base_chars: Iterable[str], merges: Iterable[tuple[str, str]]
     ) -> BPETokenizer:
-        """Rebuild a trained tokenizer from its starting letters and learned merges.
+        """Rebuild a trained tokeniser from its starting letters and learned merges.
 
-        This is how a checkpoint brings a BPE tokenizer back: the letters and the
+        This is how a checkpoint brings a BPE tokeniser back: the letters and the
         merges, in their original order, are all it takes to rebuild the exact
         same token numbers without seeing the training text again.
         """
@@ -93,7 +93,7 @@ def _best_pair(pairs: Counter[tuple[str, str]], known: set[str]) -> tuple[str, s
 
     A pair must show up at least twice, and gluing it must make a brand-new
     token: two different pairs like ("ab", "c") and ("a", "bc") would both make
-    "abc", and a tokenizer must never know the same token twice.
+    "abc", and a tokeniser must never know the same token twice.
     """
     for pair, count in pairs.most_common():
         if count < _MIN_PAIR_COUNT:
