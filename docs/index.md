@@ -131,6 +131,12 @@ the breadcrumb trail (autograd), tokens, embeddings, attention, how a Transforme
 is built, how a model learns, sampling, and — the flagship lesson — growing your
 own data.
 
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny language model
+in about 70 lines of plain Python. It counts which letter follows which
+in Pokémon names, then invents new names one letter at a time, with a
+temperature knob and a look at what more context does.
+
 ## Developing alongside a sibling
 
 PyLLM uses a released version of [Pebble](https://github.com/robcox2910/pebble-lang)

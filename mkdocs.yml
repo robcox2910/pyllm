@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - "PyLLM concepts, explained for a curious 12-year-old": concepts/README.md
   - Attention (Re-reading a Sentence to Understand It): concepts/attention.md
   - The Breadcrumb Trail (Autograd): concepts/autograd.md
