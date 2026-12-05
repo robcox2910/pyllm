@@ -10,7 +10,7 @@ description: "How a neural network learns by following its steps backwards to fi
 > to find exactly where you went wrong — and fix it. That is exactly how our
 > neural network learns. This trick is called **autograd** (automatic gradients).
 
-## The problem
+## The Problem
 
 A neural network is just a big pile of numbers (we call them **weights**). When
 it makes a guess, it's usually a bit wrong at first. To get better, it needs to
@@ -21,10 +21,11 @@ worse?"* That "does it get better or worse, and by how much" is called a
 A real network has *millions* of numbers. Working out every gradient by hand
 would take forever. So we make the computer do it automatically.
 
-## How the breadcrumbs work
+## How the Breadcrumbs Work
 
-Every time we do a piece of maths (add, multiply, etc.), our `Tensor` quietly
-writes down:
+PyLLM keeps its numbers in a `Tensor`: a box that holds a list or grid of
+numbers. Every time we do a piece of maths with one (add, multiply, etc.), the
+`Tensor` it makes quietly writes down:
 
 1. **who its parents were** (which tensors went into it), and
 2. **how to pass the blame backward** to those parents.
@@ -37,7 +38,7 @@ final answer all the way back to each weight — adding up exactly how much each
 number was responsible for the mistake. That responsibility is stored in
 `.grad`.
 
-## A tiny worked example
+## A Tiny Worked Example
 
 ```python
 from pyllm.autograd import Tensor
@@ -60,17 +61,22 @@ Output:
 The numbers are printed in square brackets because a `Tensor` holds a whole
 list (an array) of numbers, even when there is only one.
 
-## How do we *know* it's right?
+## How Do We *Know* It's Right?
 
 We cheat-check it the slow, obvious way: nudge a number up a tiny bit, see how
 much the answer changed, and compare. That's **numerical gradient checking**
 (`numerical_grad` in `pyllm.autograd.gradcheck`). If the fast breadcrumb answer matches the slow nudge answer,
 we trust the breadcrumbs.
 
-## Why this matters
+## Why Does This Matter?
 
 This one idea — leaving a trail so you can walk back and learn from mistakes — is
 the engine that trains almost every modern neural network, including the big
 ones. Everything else in
 PyLLM (attention, transformers, the whole GPT) is built on top of these
 breadcrumbs.
+
+## What's Next
+
+A network can now learn from its mistakes, but it can only work with numbers.
+Next, see how text is turned into numbers in [What Is a Token?](tokens.md).

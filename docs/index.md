@@ -3,34 +3,52 @@ title: "Build your own GPT from scratch in Python"
 description: "A small GPT-style language model built from scratch in Python and NumPy: autograd, attention, a Transformer, a tokenizer, training and sampling."
 ---
 
-# PyLLM: Build your own GPT from scratch in Python
+# PyLLM: Build Your Own GPT from Scratch in Python
 
-An educational large language model built from scratch in Python.
+A language model is a program that has read lots of text and learned to guess
+what comes next, one small piece at a time, like a friend who can finish your
+sentences. PyLLM builds a tiny one from scratch in Python, small enough to read
+every line and train on your own computer.
 
-A language model is a program that has read lots of text and learned to
-guess what comes next, one small piece at a time. Many chatbots today are built
-on very large ones (that is the "large" in large language model). PyLLM's models
-are tiny, so you can read every line and train one on your own computer.
+## What You'll Learn
 
-Part of the "from scratch in Python" series. Built step by step with
-test-driven development (TDD: write a failing test first, then the code that
-makes it pass), and every concept is explained with analogies a 12-year-old
-can follow. The only dependency is numpy (a library for fast maths on big
-grids of numbers) — the autograd engine, neural-net
-layers, attention, the Transformer, the tokenizer, the optimizer, the training
-loop, and sampling are all ours.
+- How a network learns from its mistakes by following a trail of breadcrumbs
+  backwards (autograd).
+- How text becomes numbers (tokens) and numbers get meaning (embeddings).
+- How attention and the Transformer let a model look back at what it has read.
+- How training works: guess, measure the surprise, nudge the weights, repeat.
+- How the model picks what to write next, and how a grammar referee keeps
+  generated code valid.
+
+The only dependency is numpy (a library for fast maths on big grids of
+numbers). The autograd engine, neural-net layers, attention, the Transformer,
+the tokenizer, the optimiser, the training loop and sampling are all written
+here, test first.
+
+## Where to Start
+
+1. Build a tiny name-inventing model yourself in the
+   [tutorial](tutorial.md), in about 70 lines of plain Python.
+2. Then read the first concept page,
+   [the breadcrumb trail (autograd)](concepts/autograd.md).
+3. Then follow the menu in order; each page ends with a link to the next.
 
 ## Install
 
+You need Python 3.14 or newer.
+
 ```bash
 pip install fromscratch-pyllm
+pyllm --seed 1
 ```
 
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pyllm).
+That writes a few made-up Pokémon names. To score generated Pebble code with
+Pebble's real parser, install the optional extra too:
+`pip install "fromscratch-pyllm[pebble]"`. Or get the whole series at once with
+`pip install fromscratch-pystack`.
 
-## Quick Start
-
-To run the commands on this page from a copy of the code, you need
+To read the code or run the tests, clone it from
+[GitHub](https://github.com/robcox2910/pyllm). You'll need
 [uv](https://docs.astral.sh/uv/getting-started/installation/), the tool this
 project uses to manage Python packages:
 
@@ -41,10 +59,10 @@ uv sync --all-extras
 uv run pytest
 ```
 
-If you installed with `pip` instead, leave out `uv run` and type `pyllm ...`
-directly.
+The commands on this page are written for a clone (`uv run pyllm ...`). If you
+installed with `pip`, leave out `uv run` and type `pyllm ...` directly.
 
-## Dream up new Pokémon (generates instantly)
+## Dream Up New Pokémon (Generates Instantly)
 
 PyLLM ships with a tiny pre-trained GPT, so it starts writing Pokémon names
 the moment you launch it, with no training wait:
@@ -82,7 +100,7 @@ wilder), and `--top-k` is the guardrail (see [Sampling](concepts/sampling.md)). 
 a prompt with `--prompt "pi"`. From Python, `generate_pokemon()` uses the same
 defaults.
 
-## Train your own model
+## Train Your Own Model
 
 Pick a rung on the teaching ladder (`bigram`, `mlp`, or `gpt`) and point it at
 any text file (defaults to the bundled Pokémon corpus):
@@ -93,10 +111,21 @@ step 0: loss 3.4070
 ...
 final loss 0.2996; saved checkpoint to mine.npz
 
-$ uv run pyllm --checkpoint mine.npz --max-new-tokens 60
+$ uv run pyllm --checkpoint mine.npz --max-new-tokens 60 --seed 1
+moltres
+dratini
+dragonair
+drang
+nidragonair
+dragonite
+mewtwo
 ```
 
-## The flagship: teach PyLLM to write Pebble
+Training takes a few minutes on a laptop. Your model uses the same bold
+default dice as the bundled one (`--temperature 3 --top-k 3`); `drang` and
+`nidragonair` are new.
+
+## The Flagship: Teach PyLLM to Write Pebble
 
 There's no corpus of [Pebble](https://github.com/robcox2910/pebble-lang) code in
 the wild — so we *grow our own*. A generator emits **random-but-provably-valid**
@@ -121,7 +150,7 @@ Pebble-*flavoured* code and only some of it parses — and that's the whole poin
 the parser is an honest, objective judge, so you can watch the score go up as you
 train longer or bigger.
 
-### Call in the referee: always-valid Pebble
+### Call in the Referee: Always-Valid Pebble
 
 Add `--constrained` and a from-scratch grammar **referee** vetoes every character
 that would break Pebble's rules, so the model rolls again until it picks a legal
@@ -141,7 +170,7 @@ Grow a fresh synthetic corpus with `uv run pyllm gen-corpus`. Live scoring needs
 the optional `fromscratch-pebble` dependency (`uv sync --all-extras`); generation and
 training work without it. See [When there's no data, grow your own](concepts/grow-your-own-data.md).
 
-## See how text becomes tokens
+## See How Text Becomes Tokens
 
 ```console
 $ uv run pyllm tokenize --text "pika"
@@ -151,7 +180,7 @@ $ uv run pyllm tokenize --text "pika"
 'a' -> 1
 ```
 
-## The teaching ladder
+## The Teaching Ladder
 
 Each rung is a real, trainable language model that fixes a weakness of the one
 below it, so you feel *why* each idea exists:
@@ -162,21 +191,29 @@ below it, so you feel *why* each idea exists:
 3. **GPT** (generative pre-trained transformer) — stacked Transformer blocks (multi-head attention + feed-forward +
    LayerNorm + residuals) with positional information. The real thing.
 
-## Learn the ideas
+## The Concept Pages
 
-Kid-friendly explanations live in the [concept pages](concepts/README.md):
-the breadcrumb trail (autograd), tokens, embeddings, attention, how a Transformer
-is built, how a model learns, sampling, the referee, and — the flagship lesson —
-growing your own data. Start with
-[the breadcrumb trail](concepts/autograd.md) and read them in order.
+Kid-friendly explanations of every idea, in learning order:
 
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a tiny language model
-in about 70 lines of plain Python. It counts which letter follows which
-in Pokémon names, then invents new names one letter at a time, with a
-temperature knob and a look at what more context does.
+1. [The breadcrumb trail (autograd)](concepts/autograd.md): how a network
+   remembers what it did so it can learn from mistakes.
+2. [What is a token?](concepts/tokens.md): chopping text into Lego bricks.
+3. [What is an embedding?](concepts/embeddings.md): giving each token a place
+   on a map of meaning.
+4. [Attention](concepts/attention.md): how a token decides which earlier
+   letters matter.
+5. [How a Transformer is built](concepts/transformer.md): stacking the pieces
+   into a GPT.
+6. [How a model learns](concepts/how-a-model-learns.md): loss, gradients and
+   the training loop.
+7. [Sampling](concepts/sampling.md): how the model chooses what to say next
+   (temperature, top-k).
+8. [When there's no data, grow your own](concepts/grow-your-own-data.md): the
+   Pebble corpus (harvest, generate, grade).
+9. [The referee](concepts/the-referee.md): vetoing illegal characters so
+   generated Pebble always parses.
 
-## Developing alongside a sibling
+## Developing Alongside a Sibling
 
 PyLLM uses a released version of [Pebble](https://github.com/robcox2910/pebble-lang)
 from PyPI (`fromscratch-pebble`, the optional `pebble` extra). To try an
@@ -201,7 +238,7 @@ puts the released version back, which is how you undo the override.
    upgrade by raising their `fromscratch-pyllm>=X.Y.Z` floor and running
    `uv lock --upgrade-package fromscratch-pyllm`, in a pull request so CI checks the pair.
 
-## PyLLM inside PyStack
+## PyLLM Inside PyStack
 
 PyLLM is **the brain** of a family of educational projects, each building a real
 system from scratch to teach how it works. They're tied together by
@@ -215,3 +252,5 @@ import "llm"
 let code = llm_generate("a function that adds two numbers")
 print(code)
 ```
+
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

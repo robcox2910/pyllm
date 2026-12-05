@@ -8,3 +8,9 @@ dist/
 src/pyllm/_version.py
 .coverage
 .hypothesis/
+
+# Files the doc examples create when run from a clone
+/abc.txt
+/abc.npz
+/mine.npz
+/model.npz
