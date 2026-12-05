@@ -52,15 +52,15 @@ nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
   - "PyLLM concepts, explained for a curious 12-year-old": concepts/README.md
-  - Attention (Re-reading a Sentence to Understand It): concepts/attention.md
   - The Breadcrumb Trail (Autograd): concepts/autograd.md
+  - "What Is a Token? (Chopping Text into Lego Bricks)": concepts/tokens.md
   - "What Is an Embedding? (A Map of Meaning)": concepts/embeddings.md
-  - "When there's no data, grow your own": concepts/grow-your-own-data.md
+  - Attention (Re-reading a Sentence to Understand It): concepts/attention.md
+  - How a Transformer is built (stacking the pieces): concepts/transformer.md
   - How a model learns (the guessing game): concepts/how-a-model-learns.md
   - "Sampling: how the model chooses what to say next": concepts/sampling.md
+  - "When there's no data, grow your own": concepts/grow-your-own-data.md
   - "The referee: making the model play by the rules": concepts/the-referee.md
-  - "What Is a Token? (Chopping Text into Lego Bricks)": concepts/tokens.md
-  - How a Transformer is built (stacking the pieces): concepts/transformer.md
   - "Property Testing (The Tireless Examiner)": property-testing.md
   # series-nav:start
   - The series:

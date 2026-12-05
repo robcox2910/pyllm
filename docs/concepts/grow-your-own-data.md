@@ -1,6 +1,6 @@
 # When there's no data, grow your own
 
-Every AI learns from examples. But what if the thing you want to teach has almost
+A language model learns from examples. But what if the thing you want to teach has almost
 no examples in the world? Pebble is a brand-new language — there's no giant pile
 of Pebble code to learn from. So we do something clever: we **grow our own data**
 and we **measure it**. Here's the analogy: instead of foraging for wild berries
@@ -30,30 +30,33 @@ as much as we want, and it's always correct.
 
 ## 3. Grade — measure quality with a perfect ruler
 
-Because we *own* the Pebble toolchain, we have something almost no AI project has:
-a perfect answer key. We feed a program to Pebble's own **parser** — the same one
+Because we *own* the Pebble toolchain, we have a perfect answer key. We feed a program to Pebble's own **parser** — the same one
 the real language uses — and ask "does this parse?" Count the percentage that pass
 and you have an honest, objective quality score (the `parse_rate`). No guessing,
 no vibes: the parser is the judge.
 
 ## A tiny worked example
 
-Ask the trained model to continue `let `, and it dreams up something like:
+Ask the trained model to continue `let `. On its own, the tiny bundled model
+usually writes code that looks like Pebble but doesn't parse, and its grade is
+low. With [the referee](the-referee.md) switched on, it writes, for example:
 
-```pebble
-let total = (3 + 4)
-fn step(n) {
-    return (n * 2)
-}
-print(step(total))
+```console
+$ uv run pyllm pebble --seed 1 --constrained --score --max-new-tokens 120
+let result = (n + 62) % (5 - result)
+let result = compute()
+print(n - 56)
+
+parse rate: 100.0% of 1 programs
 ```
 
-Run that back through Pebble's parser: it parses. ✓ Now do it for a thousand
+Pebble's parser accepts it. (Parsing only checks the shape of the code, so it
+doesn't mind that `n` and `compute` were never set up.) Do this for a thousand
 programs and report the percentage — that's the model's grade.
 
 ## Why does this matter?
 
-"Grow your own data and measure it" is one of the most useful ideas in all of AI.
+"Grow your own data and measure it" is a very useful idea in AI.
 When you can *generate* examples and *check* them automatically, you can teach a
 model almost anything — even a language that didn't exist last week.
 

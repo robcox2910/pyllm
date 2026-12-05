@@ -76,18 +76,15 @@ $ uv run pyllm pebble --seed 7 --score                # the model on its own
 parse rate: 0.0% of 1 programs
 
 $ uv run pyllm pebble --seed 7 --constrained --score  # with the referee
-let total = n * (63 - 99)
+let total = result + j * 3
 
-let result = c
-fount = 55 + (n - b) % (6 - b)
-
-parse rate: 100.0% of 2 programs
+parse rate: 100.0% of 1 programs
 ```
 
 ## Why does this matter?
 
 The model didn't get any smarter — it's the same tiny brain. We just made it
-*impossible* to break the rules. Real AI systems use exactly this trick
+*impossible* to break the rules. Some real AI systems use this same trick
 (often called **grammar-constrained** or **structured** decoding) when they must
 produce valid JSON, valid code, or answers that fit a form: rather than hoping a
 huge model behaves, they let a rule-checker veto illegal tokens. Knowing the

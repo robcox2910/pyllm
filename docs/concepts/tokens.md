@@ -16,7 +16,7 @@ description: "How a language model chops text into tokens, from single character
 it has already seen (an unseen character is a KeyError), but the model has to
 spell out everything one letter at a time.
 
-**BPE tokens** (`BPETokenizer`): we let the computer *learn* common chunks. It
+**BPE tokens** (`BPETokenizer`, short for byte-pair encoding): we let the computer *learn* common chunks. It
 keeps gluing together the two neighbours that show up together most often, so
 pieces like `"th"`, `"ing"`, or `"ab"` become single bricks. Now the model reads
 in bigger, smarter gulps.
@@ -27,6 +27,33 @@ in bigger, smarter gulps.
 - **Decode** = numbers -> text (look the bricks back up and glue them together).
 
 They are perfect opposites: `decode(encode("hello")) == "hello"`.
+
+## Try it
+
+```python
+from pyllm.tokenizer import BPETokenizer, CharTokenizer
+
+chars = CharTokenizer("abcdefghijklmnopqrstuvwxyz")
+print(chars.encode("cat"))
+print(chars.decode([2, 0, 19]))
+
+bpe = BPETokenizer()
+bpe.train("the cat sat on the mat with the hat", num_merges=5)
+ids = bpe.encode("the cat")
+print(ids, [bpe.decode([i]) for i in ids])
+```
+
+Output:
+
+```text
+[2, 0, 19]
+cat
+[15, 2, 13] ['the ', 'c', 'at']
+```
+
+The character tokenizer needs three bricks for `cat`. The BPE tokenizer was
+trained on a tiny sentence where `the ` and `at` come up a lot, so it learned
+them as single bricks, and `the cat` takes only three bricks instead of seven.
 
 ## Why it matters
 
