@@ -8,8 +8,8 @@ from pyllm.cli import main, parse_args
 
 SEED = 7
 PEBBLE_TEMP_GIVEN = 0.2
-PLAIN_DEFAULTS = (0.8, "", 100)
-PEBBLE_DEFAULTS = (0.7, "let ", 200)
+PLAIN_DEFAULTS = (3.0, 3, "", 100)
+PEBBLE_DEFAULTS = (0.7, None, "let ", 200)
 
 
 def test_tokenize_prints_ids(capsys: pytest.CaptureFixture[str]):
@@ -91,7 +91,21 @@ class TestFlagsBeforeSubcommand:
         assert parse_args(["pebble", "--temperature", "0.2"]).temperature == PEBBLE_TEMP_GIVEN
 
     def test_each_command_keeps_its_own_defaults(self) -> None:
-        """Plain generation and pebble still have different defaults."""
+        """Plain generation (Pokémon names) and pebble have their own defaults.
+
+        Names roll boldly from a top-3 shortlist so they come out new; Pebble
+        stays careful (no shortlist) so its code keeps parsing.
+        """
         plain, pebble = parse_args([]), parse_args(["pebble"])
-        assert (plain.temperature, plain.prompt, plain.max_new_tokens) == PLAIN_DEFAULTS
-        assert (pebble.temperature, pebble.prompt, pebble.max_new_tokens) == PEBBLE_DEFAULTS
+        assert (
+            plain.temperature,
+            plain.top_k,
+            plain.prompt,
+            plain.max_new_tokens,
+        ) == PLAIN_DEFAULTS
+        assert (
+            pebble.temperature,
+            pebble.top_k,
+            pebble.prompt,
+            pebble.max_new_tokens,
+        ) == PEBBLE_DEFAULTS

@@ -29,9 +29,10 @@ riskier names. `top-k = 3` keeps the surprises to the three best letters only.
 ## Try it yourself
 
 PyLLM comes with a small trained model that writes Pokémon names, one letter
-at a time. Here it is at three settings (inside a copy of the repository; if
+at a time. Here it is at four settings (inside a copy of the repository; if
 you installed with `pip`, leave out `uv run`). `--seed 0` fixes the dice
-rolls, so you should see the same names as here.
+rolls, so you should see the same names as here. `--top-k 0` switches the
+shortlist off.
 
 ```console
 $ uv run pyllm --temperature 0 --max-new-tokens 40
@@ -41,12 +42,20 @@ nidorino
 nidoking
 clefa
 
-$ uv run pyllm --seed 0 --temperature 1.5 --max-new-tokens 40
+$ uv run pyllm --seed 0 --temperature 1.5 --top-k 0 --max-new-tokens 40
 ndbell
 victafble
 vulpix
 nizweepinbell
 vi
+
+$ uv run pyllm --seed 0 --temperature 3 --top-k 0 --max-new-tokens 40
+oh
+
+purasps
+makhrell
+koom
+zubgtqatablnte
 
 $ uv run pyllm --seed 0 --temperature 1.5 --top-k 3 --max-new-tokens 40
 gen
@@ -58,10 +67,36 @@ butterfree
 
 At `0` the model always takes its best guess, so it gives the same answer every
 time, mostly real names it learned during training. At `1.5` it invents new ones
-like `victafble` and `nizweepinbell`. Adding `--top-k 3` keeps the boldness but
-lets only the three best letters onto the dice, so the new names (`omarowth`,
+like `victafble` and `nizweepinbell`. At `3` with no shortlist the dice are so
+flat that nonsense like `zubgtqatablnte` gets through. Adding `--top-k 3` lets
+only the three best letters onto the dice, so the new names (`omarowth`,
 `hyaunte`) still look like Pokémon. A name can be cut short at the end
 (`clefa`, `vi`) because the model stops after 40 characters.
+
+## The Default for Pokémon Names
+
+This model learned its 149 names very well, so a gentle roll mostly recites
+them. To choose a default, we generated names with 20 different seeds at each
+setting (100 characters each) and counted how many were copies of real names
+and how many passed a simple "looks like a name" check: 3 to 12 letters with
+at least one vowel, no letter three times in a row, no more than three
+consonants or three vowels in a row, and every pair of neighbouring letters
+also found in some real Pokémon name.
+
+| Temperature | Top-k | Copies of real names | Look like names |
+| --- | --- | --- | --- |
+| 0.8 | off | 92% | 93% |
+| 1.5 | off | 66% | 86% |
+| 2.0 | off | 32% | 69% |
+| 3.0 | off | 3% | 31% |
+| 3.0 | 3 | 24% | 82% |
+
+Turning the temperature up on its own trades copies for nonsense. With the
+top-3 shortlist the bold rolls stay among sensible letters, so `pyllm` and
+`generate_pokemon()` use temperature 3 with top-k 3 by default. Most names come
+out new, a quarter are still real ones, and some new ones are odd. Writing
+Pebble code is different: it has strict rules, so `pyllm pebble` keeps its
+careful default of temperature 0.7 with no shortlist.
 
 ## Why does this matter?
 
