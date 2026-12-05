@@ -92,3 +92,41 @@ def test_constrained_pebble_under_a_comment_prompt_parses():
         programs = [p for p in text.split("\n\n") if p.strip()]
         assert programs
         assert all(is_valid(p) for p in programs), (seed, text)
+
+
+POKEMON_TEMPERATURE = 3.0
+POKEMON_TOP_K = 3
+PEBBLE_TEMPERATURE = 0.7
+NEW_NAME_SEEDS = range(10)
+MIN_NEW_SHARE = 0.5
+
+
+def test_pokemon_defaults_are_bold_with_a_shortlist():
+    """The Pokémon door rolls boldly (temperature 3) from the top 3 letters by default."""
+    import inspect
+
+    params = inspect.signature(generate_pokemon).parameters
+    assert params["temperature"].default == POKEMON_TEMPERATURE
+    assert params["top_k"].default == POKEMON_TOP_K
+
+
+def test_pebble_default_temperature_is_unchanged():
+    """Pebble keeps its own careful default, so its code stays as valid as before."""
+    import inspect
+
+    params = inspect.signature(generate_pebble).parameters
+    assert params["temperature"].default == PEBBLE_TEMPERATURE
+
+
+def test_default_pokemon_names_are_mostly_new():
+    """At the default settings most names are made up, not copied from the corpus."""
+    from pyllm.data import load_corpus
+
+    real = set(load_corpus("pokemon").split())
+    names: list[str] = []
+    for seed in NEW_NAME_SEEDS:
+        text = generate_pokemon(seed=seed)
+        names += [name for name in text.split("\n")[:-1] if name]  # last one may be cut off
+    new = [name for name in names if name not in real]
+    assert names
+    assert len(new) / len(names) > MIN_NEW_SHARE, names

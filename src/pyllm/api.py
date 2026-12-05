@@ -12,7 +12,13 @@ from pathlib import Path
 import numpy as np
 
 from pyllm.checkpoint import load
-from pyllm.data import PEBBLE_CHECKPOINT, POKEMON_CHECKPOINT
+from pyllm.data import (
+    PEBBLE_CHECKPOINT,
+    PEBBLE_TEMPERATURE,
+    POKEMON_CHECKPOINT,
+    POKEMON_TEMPERATURE,
+    POKEMON_TOP_K,
+)
 from pyllm.generate import generate
 from pyllm.models import LanguageModel
 from pyllm.pebble import referee as pebble_referee
@@ -32,10 +38,17 @@ def _load_cached(path: Path) -> tuple[LanguageModel, Tokenizer]:
 def generate_pokemon(
     prompt: str = "",
     max_new_tokens: int = 60,
-    temperature: float = 0.8,
+    temperature: float = POKEMON_TEMPERATURE,
     seed: int | None = None,
+    top_k: int | None = POKEMON_TOP_K,
 ) -> str:
-    """Dream up new Pokémon-ish names using the bundled Pokémon brain."""
+    """Dream up new Pokémon-ish names using the bundled Pokémon brain.
+
+    The defaults roll boldly (a high temperature) but only from the few likeliest
+    letters (top-k), so most names come out new instead of copied from the 149
+    real ones the brain learned. Pass `temperature=0.8, top_k=None` to hear it
+    mostly recite real Pokémon.
+    """
     model, tokenizer = _load_cached(POKEMON_CHECKPOINT)
     return generate(
         model,
@@ -43,6 +56,7 @@ def generate_pokemon(
         prompt=prompt,
         max_new_tokens=max_new_tokens,
         temperature=temperature,
+        top_k=top_k,
         rng=np.random.default_rng(seed),
     )
 
@@ -50,7 +64,7 @@ def generate_pokemon(
 def generate_pebble(
     prompt: str = "let ",
     max_new_tokens: int = 120,
-    temperature: float = 0.7,
+    temperature: float = PEBBLE_TEMPERATURE,
     seed: int | None = None,
     *,
     constrained: bool = False,

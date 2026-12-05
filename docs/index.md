@@ -47,10 +47,29 @@ directly.
 ## Dream up new Pokémon (generates instantly)
 
 PyLLM ships with a tiny pre-trained GPT, so it starts writing Pokémon names
-the moment you launch it — no training wait:
+the moment you launch it, with no training wait:
 
 ```console
-$ uv run pyllm --seed 0 --max-new-tokens 40
+$ uv run pyllm --seed 1 --max-new-tokens 40
+goltortle
+blat
+oddish
+glytuf
+zubaute
+ira
+```
+
+`oddish` is a real Pokémon; the others are new. (`ira` may be a longer name cut
+short, because the model stopped after 40 characters.)
+
+The model learned its 149 training names so well that, rolled gently, it
+mostly recites them. So by default it rolls boldly (`--temperature 3`) but
+only from the 3 likeliest next letters (`--top-k 3`). Over 20 seeds, about 1 name
+in 4 is still a real Pokémon, and some new ones come out odd (`siliwhihih`).
+Turn the dial down and switch the shortlist off (`--top-k 0`) to hear it recite:
+
+```console
+$ uv run pyllm --seed 0 --temperature 0.8 --top-k 0 --max-new-tokens 40
 machop
 machoke
 machamp
@@ -58,23 +77,10 @@ bellsprout
 weepin
 ```
 
-At the normal setting, most of these are real Pokémon that the model
-remembers from the 149 names it was trained on. (`weepin` is `weepinbell` cut
-short, because the model stopped after 40 characters.) A model this small
-copies a lot. Turn up the boldness dial and it starts making up its own:
-
-```console
-$ uv run pyllm --seed 0 --temperature 1.2 --max-new-tokens 40
-nde
-charmeldon
-ckitung
-kofyuf
-wigglytuff
-```
-
-`charmeldon`, `ckitung` and `kofyuf` are new; `wigglytuff` is a real one.
-`--temperature` is that dial (0 = safe/greedy, higher = wilder), and
-`--top-k` adds a guardrail (see [Sampling](concepts/sampling.md)). Start from a prompt with `--prompt "pi"`.
+`--temperature` is the boldness dial (0 = safe and always the same, higher =
+wilder), and `--top-k` is the guardrail (see [Sampling](concepts/sampling.md)). Start from
+a prompt with `--prompt "pi"`. From Python, `generate_pokemon()` uses the same
+defaults.
 
 ## Train your own model
 

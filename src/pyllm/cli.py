@@ -7,7 +7,14 @@ from pathlib import Path
 import numpy as np
 
 from pyllm.checkpoint import load, save
-from pyllm.data import PEBBLE_CHECKPOINT, POKEMON_CHECKPOINT, load_corpus
+from pyllm.data import (
+    PEBBLE_CHECKPOINT,
+    PEBBLE_TEMPERATURE,
+    POKEMON_CHECKPOINT,
+    POKEMON_TEMPERATURE,
+    POKEMON_TOP_K,
+    load_corpus,
+)
 from pyllm.generate import generate
 from pyllm.models import GPT, MLP, Bigram, LanguageModel
 from pyllm.pebble import PEBBLE_AVAILABLE, build_corpus, parse_rate
@@ -145,8 +152,8 @@ def run_gen_corpus(args: argparse.Namespace, out: Callable[[str], None] = print)
 _GENERATE_DEFAULTS: dict[str, object] = {
     "prompt": "",
     "max_new_tokens": 100,
-    "temperature": 0.8,
-    "top_k": None,
+    "temperature": POKEMON_TEMPERATURE,
+    "top_k": POKEMON_TOP_K,
     "checkpoint": None,
     "seed": None,
 }
@@ -154,7 +161,8 @@ _PEBBLE_DEFAULTS: dict[str, object] = {
     **_GENERATE_DEFAULTS,
     "prompt": "let ",
     "max_new_tokens": 200,
-    "temperature": 0.7,
+    "temperature": PEBBLE_TEMPERATURE,
+    "top_k": None,
 }
 _SEED_ONLY_DEFAULTS: dict[str, object] = {"seed": None}
 _UNSET = argparse.SUPPRESS
