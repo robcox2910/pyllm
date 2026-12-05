@@ -40,24 +40,37 @@ number was responsible for the mistake. That responsibility is stored in
 ## A tiny worked example
 
 ```python
+from pyllm.autograd import Tensor
+
 a = Tensor([2.0])
 b = Tensor([3.0])
 c = a * b        # c is 6, and remembers "a and b made me"
 c.backward()     # follow the breadcrumbs back
-# a.grad is 3  -> "if a goes up by 1, c goes up by 3" (because b = 3)
-# b.grad is 2  -> "if b goes up by 1, c goes up by 2" (because a = 2)
+print(c.data, a.grad, b.grad)
 ```
+
+Output:
+
+```text
+[6.] [3.] [2.]
+```
+
+`a.grad` is 3: "if a goes up by 1, c goes up by 3" (because b = 3).
+`b.grad` is 2: "if b goes up by 1, c goes up by 2" (because a = 2).
+The numbers are printed in square brackets because a `Tensor` holds a whole
+list (an array) of numbers, even when there is only one.
 
 ## How do we *know* it's right?
 
 We cheat-check it the slow, obvious way: nudge a number up a tiny bit, see how
 much the answer changed, and compare. That's **numerical gradient checking**
-(`numerical_grad`). If the fast breadcrumb answer matches the slow nudge answer,
+(`numerical_grad` in `pyllm.autograd.gradcheck`). If the fast breadcrumb answer matches the slow nudge answer,
 we trust the breadcrumbs.
 
 ## Why this matters
 
 This one idea — leaving a trail so you can walk back and learn from mistakes — is
-the engine inside *every* modern AI, including the big ones. Everything else in
+the engine that trains almost every modern neural network, including the big
+ones. Everything else in
 PyLLM (attention, transformers, the whole GPT) is built on top of these
 breadcrumbs.

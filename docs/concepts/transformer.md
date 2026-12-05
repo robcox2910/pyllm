@@ -12,12 +12,12 @@ already met, stacked up like Lego.
 ## The bricks
 
 1. **Token embedding** — turn each letter into a little list of numbers (its
-   "meaning"). See `embeddings.md`.
+   "meaning"). See [embeddings](embeddings.md).
 2. **Position embedding** — also add a number for *where* the letter sits,
    because "sat the cat" and "the cat sat" use the same letters in a different
    order.
 3. **Attention** — every position looks back at earlier positions and pulls in
-   the clues that matter. See `attention.md` ("re-reading a sentence").
+   the clues that matter. See [attention](attention.md) ("re-reading a sentence").
 4. **Feed-forward** — each position then does a little private thinking on what
    it gathered.
 5. **LayerNorm + residuals** — tidy the numbers before each step, and always
@@ -35,8 +35,9 @@ the next letter. That's a **GPT**.
 
 Our bundled Pokémon model is a real GPT with a couple of blocks. Reading
 `pi`, the token+position embeddings say *what* and *where*, attention notices
-"names that start `pi` often continue `pika...`", the feed-forward sharpens the
-hunch, and the final layer scores `k` highest. Roll the dice (see `sampling.md`)
+"names that start `pi` often continue `pid...` (pidgey, pidgeotto, pidgeot)",
+the feed-forward sharpens the hunch, and the final layer scores `d` highest,
+with `k` (for pikachu) still in the top three. Roll the dice (see [sampling](sampling.md))
 and out comes another letter.
 
 ## A knob for later: dropout
@@ -51,6 +52,6 @@ off), so you can switch it on to help a bigger model avoid over-memorising.
 
 ## Why does this matter?
 
-This exact structure — embeddings, stacked attention+feed-forward blocks — is
-what powers the biggest AI models in the world. Ours is tiny, but it is the
+This structure — embeddings, stacked attention+feed-forward blocks — is the
+basic design behind many of today's biggest language models. Ours is tiny, but it is the
 *same machine*, and you can read every line of it.

@@ -18,7 +18,8 @@ Every token produces three things:
 - a **value** -- "here's the information I'll hand over if you pick me".
 
 A token compares its query against every earlier token's key. Good matches get a
-high score; we turn the scores into shares with **softmax** and use them to take
+high score; we turn the scores into shares with **softmax** (a formula that
+turns any list of scores into positive shares that add up to 1) and use them to take
 a weighted blend of the **values**. That blend is what the token learned by
 looking back.
 

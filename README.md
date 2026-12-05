@@ -17,8 +17,8 @@ uv run pytest
 
 ## Dream up new Pokémon (generates instantly)
 
-PyLLM ships with a tiny pre-trained GPT, so it invents Pokémon-ish names the
-moment you launch it — no training wait:
+PyLLM ships with a tiny pre-trained GPT, so it starts writing Pokémon names
+the moment you launch it — no training wait:
 
 ```console
 $ uv run pyllm --seed 0 --max-new-tokens 40
@@ -29,8 +29,23 @@ bellsprout
 weepin
 ```
 
-Turn the boldness dial with `--temperature` (0 = safe/greedy, higher = wilder)
-and add a `--top-k` guardrail. Start from a prompt with `--prompt "pi"`.
+At the normal setting, most of these are real Pokémon that the model
+remembers from the 149 names it was trained on. (`weepin` is `weepinbell` cut
+short, because the model stopped after 40 characters.) A model this small
+copies a lot. Turn up the boldness dial and it starts making up its own:
+
+```console
+$ uv run pyllm --seed 0 --temperature 1.2 --max-new-tokens 40
+nde
+charmeldon
+ckitung
+kofyuf
+wigglytuff
+```
+
+`charmeldon`, `ckitung` and `kofyuf` are new; `wigglytuff` is a real one.
+`--temperature` is that dial (0 = safe/greedy, higher = wilder), and
+`--top-k` adds a guardrail (see [Sampling](docs/concepts/sampling.md)). Start from a prompt with `--prompt "pi"`.
 
 ## Train your own model
 
@@ -50,7 +65,8 @@ $ uv run pyllm --checkpoint mine.npz --max-new-tokens 60
 
 There's no corpus of [Pebble](https://github.com/robcox2910/pebble-lang) code in
 the wild — so we *grow our own*. A generator emits **random-but-provably-valid**
-Pebble ASTs (100% parse under Pebble's own parser), a harvester scrapes real
+Pebble ASTs (abstract syntax trees: the tree shape a parser turns code into;
+100% parse under Pebble's own parser), a harvester scrapes real
 snippets from Pebble's docs, and — because we own the language toolchain — we
 **grade** the trained model by running its output back through Pebble's real
 parser and reporting what percentage parses:
@@ -65,10 +81,10 @@ let total = n * (5 + n)
 parse rate: 0.0% of 1 programs
 ```
 
-The bundled checkpoint is *tiny* (a few-minute char-level GPT), so it writes
+The bundled checkpoint is *tiny* (a small GPT that reads one character at a time), so it writes
 Pebble-*flavoured* code and only some of it parses — and that's the whole point:
 the parser is an honest, objective judge, so you can watch the score go up as you
-train longer or bigger. Almost no LLM project can grade its own output like this.
+train longer or bigger.
 
 ### Call in the referee: always-valid Pebble
 
@@ -106,17 +122,17 @@ Each rung is a real, trainable language model that fixes a weakness of the one
 below it, so you feel *why* each idea exists:
 
 1. **Bigram** — "what character usually comes next?" A lookup table.
-2. **MLP** — a small neural net over the last few characters (embeddings + a
-   hidden layer).
-3. **GPT** — stacked Transformer blocks (multi-head attention + feed-forward +
+2. **MLP** (multi-layer perceptron) — a small neural net over the last few
+   characters (embeddings + a hidden layer).
+3. **GPT** (generative pre-trained transformer) — stacked Transformer blocks (multi-head attention + feed-forward +
    LayerNorm + residuals) with positional information. The real thing.
 
 ## Learn the ideas
 
 Kid-friendly explanations live in [`docs/concepts/`](docs/concepts/README.md):
 the breadcrumb trail (autograd), tokens, embeddings, attention, how a Transformer
-is built, how a model learns, sampling, and — the flagship lesson — growing your
-own data.
+is built, how a model learns, sampling, the referee, and — the flagship lesson —
+growing your own data.
 
 ## Developing alongside a sibling
 
