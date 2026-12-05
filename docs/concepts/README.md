@@ -1,4 +1,9 @@
-# PyLLM concepts, explained for a curious 12-year-old
+---
+title: "PyLLM concepts in learning order"
+description: "Every big idea in PyLLM, from autograd and tokens to attention, sampling and the grammar referee, explained with everyday analogies in learning order."
+---
+
+# PyLLM Concepts, Explained for a Curious 12-Year-Old
 
 These pages explain every big idea in PyLLM using real-world analogies — no jargon
 first. Read them roughly in this order; each builds on the last.

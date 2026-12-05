@@ -1,3 +1,8 @@
+---
+title: "Property testing with Hypothesis in PyLLM"
+description: "How PyLLM uses Hypothesis property tests to check its autograd engine, sampling and checkpoints against rules that must hold for every input."
+---
+
 # Property Testing (The Tireless Examiner)
 
 ## The Tireless Examiner
@@ -188,7 +193,7 @@ uv run pytest tests/test_properties.py --no-cov
 
 Hypothesis reports this (trimmed to the interesting part):
 
-```
+```text
 text_and_msg = (' ', ' ')
 
     @given(text_and_message())

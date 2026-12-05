@@ -3,7 +3,7 @@ title: "Build your own language model in Python, step by step"
 description: "A hands-on tutorial: build a tiny character-level language model in about 70 lines of plain Python that counts letters in Pokémon names, then invents new ones with a seeded dice and a temperature knob."
 ---
 
-# Build your own language model, step by step
+# Build Your Own Language Model, Step by Step
 
 In this tutorial you'll write a tiny language model from nothing, in about
 70 lines of plain Python. You don't need numpy or anything else
@@ -23,7 +23,7 @@ by counting, which is quicker to write and easier to see inside.
 
 Make a new file called `tiny_llm.py` and build it up as you go.
 
-## Step 1: Count which letter comes next
+## Step 1: Count Which Letter Comes Next
 
 First, the training text: the same Pokémon names that PyLLM's bundled model
 learned from. `.split()` chops the big string into a list of names
@@ -98,7 +98,7 @@ Only two names have a `q` in them (squirtle and nidoqueen), and both times
 a `u` came next. Asking `bigram[EDGE]` what follows the edge marker tells
 you how names start: `m` and `p` are the favourites.
 
-## Step 2: Turn counts into chances
+## Step 2: Turn Counts into Chances
 
 A tally isn't a guess yet. To roll a dice you need chances, numbers between
 0 and 1 that add up to 1. Divide each count by the total and you've got
@@ -129,7 +129,7 @@ because electabuzz ends on a `z`. This little dictionary is the whole
 model's opinion about what follows `z`. PyLLM's models finish every guess
 with the same kind of thing: a chance for each possible next character.
 
-## Step 3: A temperature knob
+## Step 3: A Temperature Knob
 
 PyLLM has a boldness dial called [temperature](concepts/sampling.md). Below
 1 the model plays it safe and picks its favourites even more often. Above
@@ -168,7 +168,7 @@ for temperature in (0.5, 1.0, 2.0):
 `a` stays the favourite at every setting. The temperature changes how
 far ahead of the others it is.
 
-## Step 4: Roll the dice, one letter at a time
+## Step 4: Roll the Dice, One Letter at a Time
 
 To invent a name, start with nothing and look up the
 chances for what follows the edge marker. Roll the dice to pick a letter,
@@ -234,7 +234,7 @@ print(dream(bigram, 6, seed=1, temperature=2.0))
 At 0.5 the names stick to common letter pairs and read more easily. At 2
 the rare pairs get their chance and you get `spieeeoiee`.
 
-## Step 5: Look further back
+## Step 5: Look Further Back
 
 Your model has a short memory: it only ever sees the one letter it's on.
 After a `p` it has no idea whether it's in the middle of `pikachu` or
@@ -281,7 +281,7 @@ appeared in one name, so the model has just one way forward and ends up
 reciting what it read. More context helps, but a counting model needs far
 more text to fill in its tallies as the context grows.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom that dreams up eight
 names at each size. Save it as `tiny_llm.py` and run `python tiny_llm.py`:
@@ -379,7 +379,7 @@ could believe were real. Three letters back gives `pidgeodude` and
 `rapidgey`, but five of the eight are real Pokémon the model has simply
 repeated.
 
-## Make it better
+## Make It Better
 
 You've built a working language model, and the big idea is the same one
 PyLLM uses: give every possible next character a chance, roll a dice, add

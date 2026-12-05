@@ -1,11 +1,16 @@
-# Sampling: how the model chooses what to say next
+---
+title: "How a language model picks the next word: temperature and top-k"
+description: "How a language model turns scores into a choice with a weighted dice, and how temperature and top-k change what it writes, with real runs in Python."
+---
+
+# Sampling: How the Model Chooses What to Say Next
 
 The model never hands you a single answer. It hands you a *score for every
 possible next letter*. Turning those scores into an actual choice is called
 **sampling**, and how boldly we choose changes the whole personality of the
 output.
 
-## The dice analogy
+## The Dice Analogy
 
 Think of the scores as a weighted dice: letters the model likes have bigger
 sides. **Sampling** is rolling that dice.
@@ -20,13 +25,13 @@ sides. **Sampling** is rolling that dice.
   It stops the wild rolls from picking something absurd while still letting the
   model be creative among sensible options.
 
-## A tiny worked example
+## A Tiny Worked Example
 
 Scores favour `u` after `q`. At `temperature = 0.2` you'll almost always get
 `qu...`. Crank it to `temperature = 1.5` and you might see `qx` or `qe` — rarer,
 riskier names. `top-k = 3` keeps the surprises to the three best letters only.
 
-## Try it yourself
+## Try It Yourself
 
 PyLLM comes with a small trained model that writes Pokémon names, one letter
 at a time. Here it is at four settings (inside a copy of the repository; if
@@ -98,9 +103,14 @@ out new, a quarter are still real ones, and some new ones are odd. Writing
 Pebble code is different: it has strict rules, so `pyllm pebble` keeps its
 careful default of temperature 0.7 with no shortlist.
 
-## Why does this matter?
+## Why Does This Matter?
 
 Sampling is the knob between *boring-but-correct* and *creative-but-chaotic*.
 Many chatbots and other text-writing programs have a setting like this under
 the hood; picking it well can be the difference between a dull answer and a
 delightful one.
+
+## What's Next
+
+The Pokémon model learned from a list of real names. Next, see what to do when
+there is almost nothing to learn from in [When There's No Data, Grow Your Own](grow-your-own-data.md).
