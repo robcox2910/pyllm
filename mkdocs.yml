@@ -1,6 +1,6 @@
 site_name: PyLLM
 site_url: https://robcox2910.github.io/pyllm/
-site_description: "Build your own GPT in Python: autograd, attention, a Transformer, a tokenizer and training, explained for learners."
+site_description: "Build your own GPT in Python: autograd, attention, a Transformer, a tokeniser and training, explained for learners."
 repo_url: https://github.com/robcox2910/pyllm
 repo_name: robcox2910/pyllm
 

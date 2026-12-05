@@ -416,3 +416,13 @@ PyLLM pages that explain each step:
 
 Or install PyLLM and compare its names with yours:
 `pip install fromscratch-pyllm`, then `pyllm --seed 0`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyLLM docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyScheduler](https://robcox2910.github.io/pyscheduler/tutorial/): you'll build a job scheduler that starts jobs on a pretend clock, waits for the jobs they need and retries failures.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
